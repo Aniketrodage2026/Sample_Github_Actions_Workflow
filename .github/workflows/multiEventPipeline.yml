@@ -4,6 +4,9 @@ on:
         branches:
             - master
             - test 
+
+    schedule:
+        - cron: "0 10 * * 2,4" # Runs at 10:00 AM UTC on every Tuesday and Thursday        
     pull_request:
         branches:
             - master
@@ -50,3 +53,10 @@ jobs:
         steps:
             - name : "Running on manual trigger"
               run : echo "Running on  manual trigger"
+
+    on-schedule:
+        if: github.event_name == 'schedule'
+        runs-on: ubuntu-latest
+        steps:
+            - name : "Running on schedule"
+              run : echo "Running on schedule"
