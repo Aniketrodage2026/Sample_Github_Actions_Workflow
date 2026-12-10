@@ -7,6 +7,10 @@ on:
     pull_request:
         branches:
             - master
+        types: 
+            - closed
+        
+            
     workflow_dispatch:
 
 jobs:
@@ -25,6 +29,13 @@ jobs:
             - name: "Running on pull request"          
               run: echo "Running on pull request"
              
+    on-pull-request-closed:
+        if: github.event_name == 'pull_request' && github.event.action == 'closed'
+        runs-on : ubantu-latest
+        steps:
+            - name: "Running on pull request closed"
+              run: echo "Runnign on pull request closed"
+
 
     on-manual-trigger:
         if: github.event_name == 'workflow_dispatch'
