@@ -8,10 +8,9 @@ on:
       - main
       - master
 
-jobs: 
+jobs:
   hello-world:
     runs-on: ubuntu-latest
     steps:
-      -name: "Print Hello World"
-      run: echo "Hello World"
-
+      - name: "Print Hello World"
+        run: echo "Hello World"
