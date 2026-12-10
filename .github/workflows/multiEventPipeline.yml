@@ -1,0 +1,13 @@
+name : "Multi Event Pipleline/workflow"
+on:
+    push:
+        branches:
+            - master
+            - test 
+
+jobs:
+    on-push:
+        runs-on: ubantu-latest
+        steps:
+            - name: "Running on master push"
+              run: echo "This is a push event on master branch"
